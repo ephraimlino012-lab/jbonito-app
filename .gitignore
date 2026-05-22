@@ -1,0 +1,7 @@
+node_modules/
+data/*.json
+uploads/images/*
+uploads/cv/*
+!uploads/images/.gitkeep
+!uploads/cv/.gitkeep
+npm-debug.log*
