@@ -1,0 +1,28 @@
+{
+  "name": "jbonito-app",
+  "version": "1.0.0",
+  "description": "Application de restauration congolaise avec gestion des commandes et facturation.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ephraimlino012-lab/jbonito-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ephraimlino012-lab/jbonito-app/issues"
+  },
+  "homepage": "https://github.com/ephraimlino012-lab/jbonito-app#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "multer": "^2.1.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.2.2"
+  }
+}

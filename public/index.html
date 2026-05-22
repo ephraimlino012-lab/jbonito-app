@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jibonito</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Restaurant congolais</p>
+        <h1>Jibonito</h1>
+        <p>Gestion des catégories, factures, uploads, onboarding et candidatures.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card" aria-labelledby="categories-title">
+        <h2 id="categories-title">Catégories</h2>
+        <form id="category-form" class="stack">
+          <input type="hidden" id="category-id" />
+          <label>
+            Nom
+            <input id="category-name" name="name" required />
+          </label>
+          <label>
+            Description
+            <textarea id="category-description" name="description"></textarea>
+          </label>
+          <label class="inline">
+            <input id="category-active" name="active" type="checkbox" checked />
+            Active
+          </label>
+          <button type="submit">Enregistrer la catégorie</button>
+        </form>
+        <div id="category-list" class="list"></div>
+      </section>
+
+      <section class="card" aria-labelledby="billing-title">
+        <h2 id="billing-title">Facturation</h2>
+        <div class="grid two">
+          <label>
+            Produit
+            <select id="invoice-product"></select>
+          </label>
+          <label>
+            Quantité
+            <input id="invoice-quantity" type="number" min="1" step="1" value="1" />
+          </label>
+        </div>
+        <button id="add-invoice-item" type="button">Ajouter à la facture</button>
+
+        <form id="product-price-form" class="stack compact">
+          <h3>Modifier le prix d'un produit</h3>
+          <label>
+            Produit
+            <select id="price-product"></select>
+          </label>
+          <label>
+            Nouveau prix (CDF)
+            <input id="price-value" type="number" min="0" step="1" required />
+          </label>
+          <button type="submit">Mettre à jour le prix</button>
+        </form>
+
+        <label>
+          Moyen de paiement
+          <select id="payment-method"></select>
+        </label>
+
+        <div id="invoice-lines" class="list"></div>
+        <p class="total">Total : <strong id="invoice-total">0 CDF</strong></p>
+        <button id="save-invoice" type="button">Enregistrer la facture</button>
+      </section>
+
+      <section class="card" aria-labelledby="upload-title">
+        <h2 id="upload-title">Import d'images</h2>
+        <form id="image-form" class="stack">
+          <label>
+            Image du plat
+            <input id="image-input" name="image" type="file" accept="image/*" required />
+          </label>
+          <img id="image-preview" class="preview" alt="Prévisualisation" hidden />
+          <button type="submit">Importer l'image</button>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="onboarding-title">
+        <h2 id="onboarding-title">Onboarding</h2>
+        <form id="onboarding-form" class="stack">
+          <label>
+            Comment avez-vous connu Jibonito ?
+            <select id="how-did-you-hear" required>
+              <option value="">Choisir...</option>
+              <option>Facebook / Instagram</option>
+              <option>Recommandation d'un proche</option>
+              <option>Google</option>
+              <option>Affiche ou événement</option>
+              <option>Autre</option>
+            </select>
+          </label>
+          <button type="submit">Sauvegarder</button>
+        </form>
+      </section>
+
+      <section class="card wide" aria-labelledby="recruitment-title">
+        <h2 id="recruitment-title">Recrutement / CV</h2>
+        <form id="cv-form" class="stack">
+          <div class="grid two">
+            <label>
+              Prénom
+              <input name="firstName" required />
+            </label>
+            <label>
+              Nom
+              <input name="lastName" required />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" required />
+            </label>
+            <label>
+              Téléphone
+              <input name="phone" required />
+            </label>
+          </div>
+          <label>
+            Poste souhaité
+            <input name="position" />
+          </label>
+          <label>
+            Message
+            <textarea name="message"></textarea>
+          </label>
+          <label>
+            CV (PDF ou DOCX)
+            <input name="cv" type="file" accept=".pdf,.docx" required />
+          </label>
+          <button type="submit">Déposer le CV</button>
+        </form>
+        <div id="cv-list" class="list"></div>
+      </section>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
