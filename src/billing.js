@@ -87,8 +87,14 @@ function buildInvoice({ id, items, products, paymentMethod, status = "draft", no
 function recalculateInvoice(invoice, products, patch = {}) {
   const paymentMethod =
     patch.paymentMethod === undefined ? invoice.paymentMethod : patch.paymentMethod;
-  const items = patch.items === undefined ? invoice.items : patch.items;
-  const quote = quoteInvoiceItems(items, products);
+  const quote =
+    patch.items === undefined
+      ? {
+          items: invoice.items,
+          subtotal: invoice.subtotal,
+          total: invoice.total,
+        }
+      : quoteInvoiceItems(patch.items, products);
 
   return {
     ...invoice,
