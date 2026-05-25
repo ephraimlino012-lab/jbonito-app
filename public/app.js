@@ -25,6 +25,18 @@ function toast(message) {
   }, 4000);
 }
 
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (character) => {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }[character];
+  });
+}
+
 async function api(path, options = {}) {
   const response = await fetch(path, {
     headers: options.body instanceof FormData ? {} : { "Content-Type": "application/json" },
@@ -66,8 +78,8 @@ function renderCategories() {
     row.className = "row";
     row.innerHTML = `
       <div>
-        <strong>${category.name}</strong>
-        <div class="muted">${category.description || "Sans description"} · ${
+        <strong>${escapeHtml(category.name)}</strong>
+        <div class="muted">${escapeHtml(category.description || "Sans description")} · ${
           category.active ? "Active" : "Inactive"
         }</div>
       </div>
@@ -131,7 +143,7 @@ async function renderInvoice() {
     row.className = "row";
     row.innerHTML = `
       <div>
-        <strong>${item.productName}</strong>
+        <strong>${escapeHtml(item.productName)}</strong>
         <div class="muted">${item.quantity} x ${formatter.format(item.unitPrice)}</div>
       </div>
       <div class="row-actions">
@@ -177,12 +189,14 @@ async function loadCvApplications() {
     row.className = "row";
     row.innerHTML = `
       <div>
-        <strong>${application.firstName} ${application.lastName}</strong>
-        <div class="muted">${application.email} · ${application.phone} · ${
-          application.position || "Poste non précisé"
+        <strong>${escapeHtml(application.firstName)} ${escapeHtml(application.lastName)}</strong>
+        <div class="muted">${escapeHtml(application.email)} · ${escapeHtml(
+          application.phone,
+        )} · ${
+          escapeHtml(application.position || "Poste non précisé")
         }</div>
       </div>
-      <a href="${application.file.url}" target="_blank" rel="noreferrer">Voir le CV</a>
+      <a href="${escapeHtml(application.file.url)}" target="_blank" rel="noreferrer">Voir le CV</a>
     `;
     list.append(row);
   });

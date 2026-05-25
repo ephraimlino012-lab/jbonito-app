@@ -27,6 +27,28 @@ function requiredString(value, label) {
   return trimmed;
 }
 
+function requiredEmail(value, label) {
+  const email = requiredString(value, label).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw Object.assign(new Error(`${label} est invalide.`), { status: 400 });
+  }
+  return email;
+}
+
+function cleanupUploadedFile(file) {
+  if (!file?.path) {
+    return;
+  }
+
+  try {
+    fs.rmSync(file.path, { force: true });
+  } catch (error) {
+    if (error.code !== "ENOENT") {
+      console.warn(`Impossible de supprimer le fichier uploadé ${file.path}: ${error.message}`);
+    }
+  }
+}
+
 function createUploader({ uploadDir, allowedMimeTypes, allowedExtensions, maxSize }) {
   fs.mkdirSync(uploadDir, { recursive: true });
 
@@ -324,6 +346,7 @@ function createApp(options = {}) {
 
       res.status(201).json({ upload });
     } catch (error) {
+      cleanupUploadedFile(req.file);
       next(error);
     }
   });
@@ -366,7 +389,7 @@ function createApp(options = {}) {
           id: db.id("cv"),
           firstName: requiredString(req.body.firstName, "Le prénom"),
           lastName: requiredString(req.body.lastName, "Le nom"),
-          email: requiredString(req.body.email, "L'email"),
+          email: requiredEmail(req.body.email, "L'email"),
           phone: requiredString(req.body.phone, "Le téléphone"),
           position: String(req.body.position || "").trim(),
           message: String(req.body.message || "").trim(),
@@ -385,6 +408,7 @@ function createApp(options = {}) {
 
       res.status(201).json({ application });
     } catch (error) {
+      cleanupUploadedFile(req.file);
       next(error);
     }
   });

@@ -64,21 +64,42 @@ function createDatabase(filePath) {
   function read() {
     ensureDatabase();
     const raw = fs.readFileSync(dbFile, "utf8");
-    const parsed = raw.trim() ? JSON.parse(raw) : {};
+    let parsed;
+    try {
+      parsed = raw.trim() ? JSON.parse(raw) : {};
+    } catch (error) {
+      throw Object.assign(new Error("Base de données JSON illisible."), {
+        status: 500,
+        cause: error,
+      });
+    }
+    const defaults = clone(DEFAULT_DATA);
     return {
-      ...clone(DEFAULT_DATA),
+      ...defaults,
       ...parsed,
-      categories: parsed.categories || [],
-      products: parsed.products || [],
-      invoices: parsed.invoices || [],
-      onboardingResponses: parsed.onboardingResponses || [],
-      cvApplications: parsed.cvApplications || [],
-      imageUploads: parsed.imageUploads || [],
+      categories: Array.isArray(parsed.categories) ? parsed.categories : defaults.categories,
+      products: Array.isArray(parsed.products) ? parsed.products : defaults.products,
+      invoices: Array.isArray(parsed.invoices) ? parsed.invoices : defaults.invoices,
+      onboardingResponses: Array.isArray(parsed.onboardingResponses)
+        ? parsed.onboardingResponses
+        : defaults.onboardingResponses,
+      cvApplications: Array.isArray(parsed.cvApplications)
+        ? parsed.cvApplications
+        : defaults.cvApplications,
+      imageUploads: Array.isArray(parsed.imageUploads) ? parsed.imageUploads : defaults.imageUploads,
     };
   }
 
   function write(data) {
-    fs.writeFileSync(dbFile, `${JSON.stringify(data, null, 2)}\n`);
+    fs.mkdirSync(path.dirname(dbFile), { recursive: true });
+    const tempFile = `${dbFile}.${process.pid}.${crypto.randomUUID()}.tmp`;
+    try {
+      fs.writeFileSync(tempFile, `${JSON.stringify(data, null, 2)}\n`);
+      fs.renameSync(tempFile, dbFile);
+    } catch (error) {
+      fs.rmSync(tempFile, { force: true });
+      throw error;
+    }
   }
 
   function transaction(mutator) {
